@@ -1,0 +1,350 @@
+/* ===========================================================
+   Moving Medicine — Pharmacy Dashboard styles
+   Reuses variables + classes from css/style.css, css/auth.css
+   and css/admin.css to stay visually consistent site-wide.
+   =========================================================== */
+
+.pharmacy-body { background: #fbfcfe; }
+
+/* ---------- Shell layout: sidebar + main ---------- */
+.ph-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.ph-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--dark-navy);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.ph-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  padding: 24px 22px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  font-weight: 700;
+}
+.ph-logo .logo-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.ph-logo small { display: block; font-weight: 500; color: rgba(255,255,255,.55); font-size: 10.5px; letter-spacing: .4px; }
+
+.ph-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px;
+  gap: 4px;
+  flex: 1;
+}
+.ph-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,.75);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.ph-nav-link i { width: 18px; text-align: center; color: rgba(255,255,255,.5); }
+.ph-nav-link:hover { background: rgba(255,255,255,.06); color: #fff; }
+.ph-nav-link.active { background: var(--accent-blue); color: #fff; }
+.ph-nav-link.active i { color: #fff; }
+
+.ph-sidebar-footer { padding: 16px; border-top: 1px solid rgba(255,255,255,.08); }
+.ph-logout-btn { width: 100%; justify-content: center; }
+
+.ph-main {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0 60px;
+}
+
+/* ---------- Topbar ---------- */
+.ph-topbar {
+  background: #fff;
+  border-bottom: 1px solid #eef1f6;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ph-mobile-toggle {
+  display: none;
+  background: #f2f4f8;
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: var(--text-dark);
+  font-size: 15px;
+}
+.ph-topbar-right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.ph-topbar-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eaf0fb;
+}
+.ph-avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-blue);
+  font-size: 16px;
+}
+.ph-topbar-name { display: flex; flex-direction: column; line-height: 1.3; }
+.ph-topbar-name strong { font-size: 13.5px; color: var(--text-dark); }
+.ph-topbar-name span { font-size: 11.5px; color: var(--text-muted); }
+
+/* ---------- Section switching ---------- */
+.ph-section { display: none; padding: 30px 32px 0; }
+.ph-section.active { display: block; }
+
+/* ---------- Welcome banner ---------- */
+.ph-welcome-banner {
+  background: linear-gradient(120deg, #16213e 0%, #1a2c52 60%, #1c3868 100%);
+  border-radius: var(--radius-lg);
+  padding: 34px 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.ph-welcome-banner::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(47,182,224,.18);
+}
+.ph-welcome-text { position: relative; z-index: 1; }
+.ph-welcome-text .eyebrow {
+  color: #bdeaf3;
+  background: rgba(255,255,255,.1);
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 30px;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: .3px;
+}
+.ph-welcome-text h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 8px;
+}
+.ph-welcome-text p { font-size: 13.5px; color: rgba(255,255,255,.7); margin: 0; }
+.ph-welcome-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255,255,255,.3);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  font-size: 30px;
+  background: rgba(255,255,255,.12);
+}
+
+/* ---------- Quick actions ---------- */
+.ph-quick-actions { margin: 30px 0 10px; }
+.ph-quick-actions h3 { font-size: 15px; font-weight: 700; color: var(--text-dark); margin: 0 0 14px; }
+.ph-quick-actions-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ph-quick-action {
+  background: #fff;
+  border: 1px solid #eef1f6;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-dark);
+  box-shadow: 0 8px 20px rgba(20,40,70,.05);
+  text-align: left;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.ph-quick-action:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(20,40,70,.09); }
+.ph-quick-action .qa-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #eaf0fb;
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+/* ---------- Primary pill button (reused across dashboard) ---------- */
+.btn-primary-pill {
+  background: var(--accent-blue);
+  color: #fff;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 24px;
+  font-weight: 600;
+  font-size: 13.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.btn-primary-pill:hover { background: var(--accent-blue-dark); }
+
+/* ---------- Inventory sub-tabs ---------- */
+.ph-subtabs { margin-top: 4px; }
+.ph-subsection { display: none; }
+.ph-subsection.active { display: block; }
+
+/* ---------- Catalog search ---------- */
+.ph-catalog-toolbar { margin-bottom: 16px; }
+.ph-search-box {
+  position: relative;
+  max-width: 420px;
+}
+.ph-search-box i {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.ph-search-box input {
+  width: 100%;
+  padding: 12px 16px 12px 40px;
+  border-radius: 24px;
+  border: 1.5px solid #e6e9f0;
+  font-size: 13.5px;
+  font-family: inherit;
+  background: #fff;
+  outline: none;
+}
+.ph-search-box input:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 4px rgba(47,182,224,.12); }
+
+/* ---------- Coming soon placeholder ---------- */
+.ph-coming-soon {
+  background: #fff;
+  border: 1px dashed #d5dae3;
+  border-radius: var(--radius-md);
+  padding: 70px 20px;
+  text-align: center;
+  color: var(--text-muted);
+}
+.ph-coming-soon i { font-size: 36px; color: #d5dae3; margin-bottom: 14px; display: block; }
+.ph-coming-soon h3 { font-size: 16px; color: var(--text-dark); margin: 0 0 6px; }
+.ph-coming-soon p { font-size: 13px; margin: 0; }
+
+/* ---------- Inventory / catalog form modal ---------- */
+.ph-form-modal {
+  max-width: 560px;
+  text-align: left;
+  padding: 34px 32px;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.ph-form-modal h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ph-form-modal h3 i { color: var(--accent-blue); }
+.ph-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+.ph-catalog-preview {
+  background: #f7f9fc;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.ph-catalog-preview strong { display: block; font-size: 14.5px; color: var(--text-dark); }
+.ph-catalog-preview span { font-size: 12.5px; color: var(--text-muted); }
+
+/* ---------- Misc table cell tweaks ---------- */
+.cell-quantity, .cell-price { font-weight: 600; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .ph-quick-actions-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .ph-sidebar {
+    position: fixed;
+    left: -260px;
+    z-index: 1200;
+    transition: left .2s ease;
+    box-shadow: 10px 0 30px rgba(0,0,0,.2);
+  }
+  .ph-sidebar.open { left: 0; }
+  .ph-mobile-toggle { display: flex; align-items: center; justify-content: center; }
+  .ph-welcome-banner { flex-direction: column; text-align: center; }
+}
+@media (max-width: 700px) {
+  .ph-section { padding: 22px 16px 0; }
+  .ph-topbar { padding: 14px 16px; }
+}
+
+
+.pharmacy-location-card{margin:20px 0;}
+.pharmacy-location-card p{margin-bottom:15px;color:#555;}
+
+
+/* Pharmacy AI Assistant */
+#phAIButton{position:fixed;right:25px;bottom:25px;width:58px;height:58px;border-radius:50%;background:var(--accent-blue,#0077b6);color:white;display:flex;align-items:center;justify-content:center;font-weight:bold;cursor:grab;z-index:99999;box-shadow:0 8px 25px #0003}
+#phAIChat{display:none;position:fixed;right:25px;bottom:95px;width:360px;height:450px;background:white;border-radius:16px;box-shadow:0 10px 35px #0004;z-index:99998;overflow:hidden}
+#phAIChat.open{display:flex;flex-direction:column}
+.ph-ai-head{padding:15px;background:#0077b6;color:white;display:flex;justify-content:space-between}
+#phMsgs{flex:1;padding:12px;overflow:auto;font-size:14px}
+#phMsgs div{margin-bottom:10px;padding:8px;border-radius:8px;background:#f2f5f9}
+.ph-ai-input{display:flex;padding:10px;gap:8px}
+.ph-ai-input input{flex:1;padding:10px}
+.ph-ai-input button{padding:10px}
+@media(max-width:600px){#phAIChat{right:5%;width:90%;}}
